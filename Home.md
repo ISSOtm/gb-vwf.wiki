@@ -24,7 +24,7 @@ The engine boasts additional features, not all of which are linked to the VWF fu
 - Support for banked ROMs; some of the engine has to be stored in bank 0, but the bulk is stored in a separate bank to save bank 0 space
 - Reasonable RAM footprint, below 256 bytes. May be possible to customize in the future.
 - Support for multiple fonts (up to 16) with multiple variants each (up to 8)
-- Characters are 8 pixels tall, and can be up to 256 pixels large, although only the first 8 can be opaque
+- Characters are 8 pixels tall, and can be up to 256 pixels wide, although only the first 8 can be opaque
 - Can print 3 different colors at the same time
 - Built-in text speed support; specially, a delay of "0" causes all text to be printed in a single call
 - Can be made to automatically write tile IDs to the tilemap
