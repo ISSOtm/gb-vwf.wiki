@@ -1,6 +1,7 @@
 # `gb-vwf` documentation
 
 Welcome! Use the side bar for navigation.
+To get you started, please read the [How-to](How-to) page.
 
 ## What this is
 
