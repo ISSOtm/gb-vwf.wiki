@@ -18,4 +18,4 @@ To be flexible, the conversion script allows the image itself to specify those 3
 
 ## Glyphs
 
-...
+TODO
