@@ -41,7 +41,7 @@ The following **must** be provided to `vwf.asm`:
 The following options are supported by defining their respective symbols (their type and value are ignored):
 
 Option               | Symbol                 | Description when enabled (= symbol was defined)
----------------------+------------------------+------------
+---------------------|------------------------|------------
 Control char symbols | `EXPORT_CONTROL_CHARS` | For each control character, `vwf.asm` will [export](https://rgbds.gbdev.io/docs/v0.4.2/rgbasm.5#Exporting_and_importing_symbols) a symbol with its value. For example, the control char `SET_COLOR` exports the symbol `TEXT_SET_COLOR`.
 Charmap output       | `PRINT_CHARMAP`        | This will make `vwf.asm` *print* [`charmap`](https://rgbds.gbdev.io/docs/v0.4.2/rgbasm.5#Character_maps) directives. These allow using the control characters directly in strings; for example, the control char `SYNC` can be written as `<SYNC>`. See `Text:` in `example/main.asm` for an usage example.
 
