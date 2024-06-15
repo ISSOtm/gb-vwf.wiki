@@ -1,9 +1,11 @@
 # Usage
 
 - [How-to](How-to)
+  - [Variables](Vars)
 - [Fonts](Fonts)
+- [Control characters](Control-chars)
 
-# Hacking
+# Tweaking
 
 - [Engine internals](Internals)
 - [Font data](Font-data)
