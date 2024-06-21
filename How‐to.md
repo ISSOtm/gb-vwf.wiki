@@ -39,7 +39,7 @@ Other variables can be set whenever you want.
 First, call `TickVWFEngine`.
 Then, call `PrintVWFChars`.
 
-You can call `PrintVWFChars` however long after `TickVWFEngine` as you want (though the closer, the better, as partial VRAM updates are more likely the longer the delay).
+You can call `PrintVWFChars` however long after `TickVWFEngine` as you want; `TickVWFEngine` does *not* touch VRAM whatsoever.
 
 > [!WARNING]
 > Make sure to call `PrintVWFChars` at least once after calling `TickVWFEngine`!
