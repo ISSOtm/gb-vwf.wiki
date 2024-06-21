@@ -9,11 +9,11 @@ This page describes the raw data format used by `gb-vwf`, for example if you int
 
 The font data has two parts: the pixel data, and the glyph lengths.
 
-TODO
+The font's "base" pointer lies before the glyph data, but *after* the glyph lengths.
 
 ### Glyph data
 
-TODO
+Each glyph's pixels are stored, left-justified (i.e. the MSB contains the leftmost pixel), and in 1bpp tile format.
 
 > [!CAUTION]
 > Bit 0 of all rows must be unset!
@@ -21,4 +21,4 @@ TODO
 
 ### Glyph lengths
 
-TODO
+Each glyph's length is stored in a single byte, but the twist is that they are stored *backwards*, right *before* the font's base pointer.
