@@ -4,6 +4,7 @@
   - [Variables](Variables)
 - [Fonts](Fonts)
 - [Control characters](Control-characters)
+  - [Creating your own control characters](Creating-your-own-control-characters)
 
 # Tweaking
 
