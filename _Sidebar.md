@@ -1,9 +1,9 @@
 # Usage
 
 - [How-to](How-to)
-  - [Variables](Vars)
+  - [Variables](Variables)
 - [Fonts](Fonts)
-- [Control characters](Control-chars)
+- [Control characters](Control-characters)
 
 # Tweaking
 

@@ -1,5 +1,3 @@
-# Internals
-
 This is a description of how `gb-vwf` works internally.
 Treat this as a guide to hacking it, or a starting place if you want to contribute.
 

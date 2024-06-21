@@ -1,5 +1,3 @@
-# How-to
-
 This page describes how to integrate `gb-vwf` into your project.
 
 ## Download

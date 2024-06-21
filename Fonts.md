@@ -1,5 +1,3 @@
-# Fonts
-
 This page describes how to design suitable images for the provided [converter](https://github.com/ISSOtm/gb-vwf/blob/master/make_font.py).
 For a more low-level description of how fonts are stored, e.g. to write your own conversion scripts, please see [Font data](Font-data).
 
