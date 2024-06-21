@@ -1,18 +1,20 @@
 # `gb-vwf` documentation
 
-Welcome! Use the side bar for navigation.
+Welcome!
 To get you started, please read the [How-to](How-to) page.
+Otherwise, use the side bar for navigation.
 
 ## What this is
 
-This is a variable-width font (VWF) engine for the Game Boy.
+This is a **variable-width font** (VWF) engine for the Game Boy.
 
-Most Game Boy games use a fixed-width font (FWF).
+Most Game Boy games use a *fixed-width font* (FWF).
 If you are reading this in your browser, &gt;this text&lt; should be in a variable-width font, whereas &gt;`this text`&lt; should be in a fixed-width font.
 In short, all characters (“glyphs”) in a fixed-width font have the same, well, width.
+[Here are some comparison visuals.](https://peoplemaking.games/@PinoBatch/109736144711573754)
 
 On the Game Boy, FWFs are hugely common because each glyph can be represented as a single [tile](https://gbdev.io/pandocs/Graphics).
-For a better read on this topic, Eevee [wrote about it](https://eev.ee/blog/2018/10/09/cheezball-rising-opening-a-dialogue/#planning) as she was trying to write her own text engine.
+For a better read on this topic, PinoBatch [tooted some visuals](https://peoplemaking.games/@PinoBatch/109757017524173203), and Eevee [wrote about it](https://eev.ee/blog/2018/10/09/cheezball-rising-opening-a-dialogue/#planning) as she was trying to write her own text engine.
 
 Variable-width text has some advantages, such as being more compact (and looking cooler 😎), but it is more complex, and has a different VRAM usage (although that *can* be beneficial, more details below).
 Using this engine spares you the time and energy necessary to write that functionality yourself, and also lets you benefit from the accumulated feedback and bugfixes that this codebase recieved :)
