@@ -9,12 +9,14 @@ For the font encoder, you can either:
 
 ## Integration
 
-There are three parts to using gb-vwf.
+TODO: config file and everything
 
-## Global init
+Now that all of this is done, here are the three parts to *using* gb-vwf.
+
+## Global initialisation
 
 The following should be performed just once, when the game starts.
-If you forget to, your emulator should throw “reading unintialised RAM” errors at you.
+If you forget to, your emulator should throw “reading uninitialised RAM” errors at you.
 
 - `wNbPixelsDrawn` should be set to 0.
 

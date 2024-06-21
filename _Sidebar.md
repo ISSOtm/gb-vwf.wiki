@@ -3,6 +3,7 @@
 - [How-to](How‐to)
   - [Variables](Variables)
 - [Fonts](Fonts)
+- [Charmap](Charmap)
 - [Control characters](Control-characters)
   - [Creating your own control characters](Creating-your-own-control-characters)
 

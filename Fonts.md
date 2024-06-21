@@ -19,5 +19,5 @@ This rectangle can be of any width, but only up to 7 pixels.
 Glyph rectangles must be separated by rectangles of “filler” pixels.
 Such padding is also permitted on the left and/or right sides of the image.
 
-Though not required, the most common layout is to place glyphs in an 8x8-pixel grid.
+Though not required, the most common layout is to place glyphs in an 8×8-pixel grid.
 (Note that empty grid cells will not generate a glyph!)

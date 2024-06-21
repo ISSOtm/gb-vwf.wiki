@@ -17,7 +17,7 @@ On the Game Boy, FWFs are hugely common because each glyph can be represented as
 For a better read on this topic, PinoBatch [tooted some visuals](https://peoplemaking.games/@PinoBatch/109757017524173203), and Eevee [wrote about it](https://eev.ee/blog/2018/10/09/cheezball-rising-opening-a-dialogue/#planning) as she was trying to write her own text engine.
 
 Variable-width text has some advantages, such as being more compact (and looking cooler 😎), but it is more complex, and has a different VRAM usage (although that *can* be beneficial, more details below).
-Using this engine spares you the time and energy necessary to write that functionality yourself, and also lets you benefit from the accumulated feedback and bugfixes that this codebase recieved :)
+Using this engine spares you the time and energy necessary to write that functionality yourself, and also lets you benefit from the accumulated feedback and bugfixes that this codebase received :)
 
 ## Features
 
@@ -42,17 +42,23 @@ gb-vwf boasts many features, some going even a little beyond the VWF functionali
 
 ### Technical
 
-- Low ROM footprint: the engine itself requires around 2000 bytes of ROM0, and (2048 + 9 \* character) bytes of ROMX.
+- Low ROM footprint: the engine itself requires around 2000 bytes of ROM0, and (2048 + 9 × character) bytes of ROMX.
 - Low CPU usage (around 10%), thanks to carefully optimized code.
 - Small RAM footprint, below 128 bytes.
 - Automatically manages its own tile memory as configured by you, and writes appropriate tilemap entries by itself.
-- Debugfile support, to dynamically check that nothing unexpected occurs, without any overhead.
+- [Debugfile](//github.com/aaaaaa123456789/gb-debugfiles/blob/master/debugfile.md) support, to dynamically check that nothing unexpected occurs, without any overhead.
 
 ## Limitations
 
 - Fonts are 1bpp, thus no anti-aliasing for you.
   Dynamic colours would be very expensive with a 2bpp font, though.
-- No built-in GBC support: VRAM bank 1 is never written to, and the engine does not switch VRAM banks either.
+- No built-in GB
+
+### Known bugs
+
+- If the “textbox” touches the right edge of the tilemap, newlines may skip one row of tiles under rare circumstances.
+- Words wider than the textbox *will* overflow it.
+  The engine will not forcibly break words; please use [the `<ZWS>` control character](Control-characters#ZWS) to give it such opportunities.
 
 ### Automatic hyphenation
 

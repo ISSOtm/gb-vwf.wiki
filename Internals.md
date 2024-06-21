@@ -25,7 +25,7 @@ The stack only contains pointers.
 The source bank is, instead, a global variable.
 (In short, because three-byte entries are a pain to iterate through, and it seems reasonable to require all related text to live in the same ROM bank or in RAM.)
 
-#### Control charecters
+#### Control characters
 
 Characters with bit 7 set are control characters.
 They index into a "reversed" table of pointers to their handlers.
@@ -66,7 +66,7 @@ Instead, the lookahead only writes to the entries that are not used by the "main
 For this reason, it is sometimes impossible for it to continue (fall below the "main" stack's top, then encounter a `call`, and *then* attempt to return from that).
 When this happens, the lookahead conservatively assumes that no line break is necessary, but it can't be sure.
 
-(Likewise, the lookahead has a "shadow" copy of the active font ID and a few other vars, since that may get updated mid-lookahead.)
+(Likewise, the lookahead has a "shadow" copy of the active font ID and a few other variables, since that may get updated mid-lookahead.)
 
 #### Control character length
 
