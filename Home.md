@@ -52,7 +52,7 @@ gb-vwf boasts many features, some going even a little beyond the VWF functionali
 
 - Fonts are 1bpp, thus no anti-aliasing for you.
   Dynamic colours would be very expensive with a 2bpp font, though.
-- No built-in GB
+- No built-in GBC support: VRAM bank 1 is never written to, and the engine does not switch VRAM banks either.
 
 ### Known bugs
 
