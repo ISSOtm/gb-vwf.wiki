@@ -1,6 +1,6 @@
 # Usage
 
-- [How-to](How-to)
+- [How-to](How‐to)
   - [Variables](Variables)
 - [Fonts](Fonts)
 - [Control characters](Control-characters)
