@@ -102,10 +102,12 @@ If this goes beyond the bottom of the textbox, the entire rectangle of the tilem
 
 The current tile may be written to VRAM at this point, but without advancing the tile ID.
 
-This is done if:
+This is done if all of these criteria are met:
 
 - The print delay is not 0 (because it's likely that the tile will be filled on the next tick, and this would be a great unnecessary overhead if insta-printing).
   *But*, if the "pen" is done (= there are 0 stack entries left), then the print delay is ignored, because there will be no "next tick".
 - The tile is not blank.
   Again, in the interest of performance, no check is performed for the tile's *actual* contents; instead, it's assumed that if 0 or 1 pixels have been printed, then the tile must be blank.
   (1 is accepted because the rightmost column of pixels of all glyphs is blank.)
+
+If a residual tile update needs to happen, then it is written to VRAM, and its tile ID to the tilemap (again, without advancing the tile ID).
