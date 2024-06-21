@@ -1,7 +1,7 @@
 Only variables that are exported by default are documented here.
 They should be considered to form the engine's "public API" so to speak.
 
-Other variables are documented in [the engine internals](Internals).
+Other variables are documented in [the engine internals](Internal-variables).
 
 ## `wNbPixelsDrawn`
 

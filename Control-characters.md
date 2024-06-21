@@ -42,6 +42,7 @@ The pointer must be little-endian, so you should use one of the following:
 
 1.  First, the address of the byte after the `VWF_CALL`'s argument is pushed onto the “source stack”.
     (This means that the next `END` will resume printing there.)
+    This increases `wSourceStack.len` by 1.
 2.  Then, text printing continues at the specified address (`TheSubString` in the example above).
 
 ## `JUMP`
@@ -60,16 +61,17 @@ This takes a one-byte argument, the new font ID.
 This is like `SET_FONT`; except that only the `NB_VARIANT_BITS` least significant (“rightmost”) bits of `wFontID` are updated.
 
 This is useful, for example, if you use bold and/or italic fonts: if all your even-numbered fonts are “base”, and all your odd-numbered fonts are bold, then you can `db VWF_SET_VARIANT, 1` to switch to a bold font, regardless of which one is currently active.
+And then `db VWF_SET_VARIANT, 0` to switch back to the “base” font.
 
 This makes custom fonts and [sub-strings](#CALL) play nicer with each other.
 
 > [!NOTE]
-> If not defined in the config file, `NB_VARIANT_BITS` defaults to 2 (base, bold, italic, bold+italic).
+> If not defined in the config file, `NB_VARIANT_BITS` defaults to 2 (for base, bold, italic, bold+italic).
 
 ## `ZWS`
 
-This is a control char that, by itself, does nothing.
-However, it is a line break opportunity, and *if* a line break is automatically inserted at that point, it will be printed as a hyphen (`-`).
+This is a control char that, by itself, does nothing (so the tick continues).
+However, it is a line break opportunity; and *if* a line break is automatically inserted at that point (which ends the tick), it will be printed as a hyphen (`-`).
 
 This is useful to insert inside of long words, to avoid the line before that word being awkwardly short.
 
@@ -77,25 +79,26 @@ This is useful to insert inside of long words, to avoid the line before that wor
 
 This will end the tick, and signal `PrintVWFChars` to move to the next line.
 
-Neither this, nor automatically-inserted newlines, will ever overflow the textbox, acting like `WAIT` and/or `SCROLL` as necessary.
+Neither this, nor automatically-inserted newlines, will ever overflow the textbox, acting like `SCROLL` and/or `WAIT` as necessary.
 
 ## `SET_COLOR`
 
 This takes a one-byte argument, which should be either `0` or `1`.
-`0` makes glyphs be printed to colour index #3.
-`1` makes glyphs be printed to colour index #1.
+`0` makes glyphs be printed to colour index #3, `1` makes glyphs be printed to colour index #1.
 
 The engine will never print glyphs to colour indices #0 or #2.
 
 ## `DELAY`
 
-This takes a one-byte argument, <var>N</var> will make the engine pause for <var>N</var> ticks (and immediately ends the current tick).
+This takes a one-byte argument, <var>N</var>.
+Makes the engine pause for <var>N</var> ticks (and immediately ends the current tick, which counts as 1).
 
-Note that <var>N</var> = 1 will make printing resume on the next tick, and <var>N</var> = 0 will make the engine pause for *256* ticks!
+> [!IMPORTANT]
+> <var>N</var> = 1 will make printing resume on the next tick, and <var>N</var> = 0 will make the engine pause for *256* ticks!
 
 ## `SYNC`
 
-This will simply set the `SYNC` flag, and **continue** the tick.
+This will simply set the `SYNC` flag in `wFlags`, and **continue** the tick.
 This is so that `SYNC` doesn't create a 1-tick pause.
 
 If you *do* want a pause, you can insert `"<DELAY>", 1` (or `"<WAIT>"`, or...) afterwards.
@@ -104,20 +107,22 @@ If you *do* want a pause, you can insert `"<DELAY>", 1` (or `"<WAIT>"`, or...) a
 
 This will simply set the `WAITING` flag in `wFlags`, and then end the tick.
 
-`TickVWFEngine` will do nothing if this flag is set.
+`TickVWFEngine` will do nothing if called while this flag is set.
+The `WAITING` flag must be reset externally, which lets you use whatever logic you want for that purpose!
 
 ## `SCROLL`
 
-This will end the tick, and signal `PrintVWFChars` scroll the entire textbox tilemap up by one row, and fill the bottommost row with `VWF_BLANK_TILE`.
+This will end the tick, and signal `PrintVWFChars` to scroll the entire textbox tilemap up by one row, and fill the bottommost row with `VWF_BLANK_TILE`.
 
 Note that 1-tall textboxes are supported, and will simply be cleared.
 
 No animation is performed, the tilemap is simply modified.
 Here are a few ways to change that:
-- If the `SCROLL` flag is set in `wFlags` *but not `WAITING`* (because `WAIT_SCROLL` sets both), don't call `PrintVWFChars`, but perform your animation instead.
-  (It should be okay to do so, because `SCROLL` does not do any printing itself.)
+- After `TickVWFEngine` returns, check if the `SCROLL` flag is set in `wFlags` *but not `WAITING`* (because auto-newlines can set both).
+  If so, set the `WAITING` flag before calling `PrintVWFChars` (this inhibits the scrolling logic), and perform your animation.
 
-  Once the animation is finished, call `PrintVWFChars` again, which will shift the tilemap **and perform some internal updates**.
-  It is inadvisable to shift the tilemap yourself because of that last part.
+  Once the animation is finished, reset the `WAITING` flag and call `PrintVWFChars` again, which will shift the tilemap **and perform some internal updates**.
+  It is inadvisable to shift the tilemap yourself and/or reset the `SCROLL` flag manually, because of that last part.
 - Modify `vwf.asm` to perform your desired animation; look above `PrintVWFChars.notScrolling`.
-  This is not recommended, as then updating `vwf.asm` (to get bugfixes, for example) will be harder.
+
+  **This is not recommended**, as then updating `vwf.asm` (to get bugfixes, for example) will be more difficult.

@@ -10,4 +10,5 @@
 # Tweaking
 
 - [Engine internals](Internals)
+  - [Internal variables](Internal-variables)
 - [Font data](Font-data)
