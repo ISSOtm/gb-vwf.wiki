@@ -27,6 +27,7 @@ As mentioned in [the demo](//github.com/ISSOtm/gb-vwf-demo), this is intended fo
 
 This control character expects one argument, a pointer to the “sub-string”.
 The pointer must be little-endian, so you should use one of the following:
+
 - ```asm
   db VWF_CALL ; or `db "<CALL>"`, both work the same.
   dw TheSubString
@@ -58,20 +59,20 @@ This takes a one-byte argument, the new font ID.
 
 ## `SET_VARIANT`
 
-This is like `SET_FONT`; except that only the `NB_VARIANT_BITS` least significant (“rightmost”) bits of `wFontID` are updated.
+This is like `SET_FONT`; except that only the [`NB_VARIANT_BITS`](Config-file#Variant-bits) least significant (“rightmost”) bits of `wFontID` are updated.
 
-This is useful, for example, if you use bold and/or italic fonts: if all your even-numbered fonts are “base”, and all your odd-numbered fonts are bold, then you can `db VWF_SET_VARIANT, 1` to switch to a bold font, regardless of which one is currently active.
-And then `db VWF_SET_VARIANT, 0` to switch back to the “base” font.
+For example, assuming you use bold and/or italic fonts: if all your even-numbered fonts are “regular”, and all your odd-numbered fonts are bold, then you can `db VWF_SET_VARIANT, 1` to switch to the bold variant of the active font, regardless of which one is currently active.
+And, later, `db VWF_SET_VARIANT, 0` to switch back to the “regular” font.
 
 This makes custom fonts and [sub-strings](#CALL) play nicer with each other.
 
-> [!NOTE]
-> If not defined in the config file, `NB_VARIANT_BITS` defaults to 2 (for base, bold, italic, bold+italic).
-
 ## `ZWS`
 
+> [!TIP]
+> ZWS stands for “Zero-Width Space”, but it is also known as a “soft hyphen”.
+
 This is a control char that, by itself, does nothing (so the tick continues).
-However, it is a line break opportunity; and *if* a line break is automatically inserted at that point (which ends the tick), it will be printed as a hyphen (`-`).
+However, it is a line break opportunity; and _if_ a line break is automatically inserted at that point (which ends the tick), it will be printed as a hyphen (`-`).
 
 This is useful to insert inside of long words, to avoid the line before that word being awkwardly short.
 
@@ -94,14 +95,14 @@ This takes a one-byte argument, <var>N</var>.
 Makes the engine pause for <var>N</var> ticks (and immediately ends the current tick, which counts as 1).
 
 > [!IMPORTANT]
-> <var>N</var> = 1 will make printing resume on the next tick, and <var>N</var> = 0 will make the engine pause for *256* ticks!
+> <var>N</var> = 1 will make printing resume on the next tick, and <var>N</var> = 0 will make the engine pause for _256_ ticks!
 
 ## `SYNC`
 
 This will simply set the `SYNC` flag in `wFlags`, and **continue** the tick.
 This is so that `SYNC` doesn't create a 1-tick pause.
 
-If you *do* want a pause, you can insert `"<DELAY>", 1` (or `"<WAIT>"`, or...) afterwards.
+If you _do_ want a pause, you can insert `"<DELAY>", 1` (or `"<WAIT>"`, or...) afterwards.
 
 ## `WAIT`
 
@@ -118,11 +119,13 @@ Note that 1-tall textboxes are supported, and will simply be cleared.
 
 No animation is performed, the tilemap is simply modified.
 Here are a few ways to change that:
-- After `TickVWFEngine` returns, check if the `SCROLL` flag is set in `wFlags` *but not `WAITING`* (because auto-newlines can set both).
+
+- After `TickVWFEngine` returns, check if the `SCROLL` flag is set in `wFlags` _but not `WAITING`_ (because auto-newlines can set both).
   If so, set the `WAITING` flag before calling `PrintVWFChars` (this inhibits the scrolling logic), and perform your animation.
 
   Once the animation is finished, reset the `WAITING` flag and call `PrintVWFChars` again, which will shift the tilemap **and perform some internal updates**.
   It is inadvisable to shift the tilemap yourself and/or reset the `SCROLL` flag manually, because of that last part.
+
 - Modify `vwf.asm` to perform your desired animation; look above `PrintVWFChars.notScrolling`.
 
   **This is not recommended**, as then updating `vwf.asm` (to get bugfixes, for example) will be more difficult.

@@ -1,6 +1,7 @@
 # Usage
 
 - [How-to](How‐to)
+  - [Config file](Config-file)
   - [Variables](Variables)
 - [Fonts](Fonts)
 - [Charmap](Charmap)
