@@ -44,11 +44,13 @@ This is controlled by [the `COLOR` control character](Control-characters#color).
 
 How many ticks between printing two characters; only reloaded by `TickVWFEngine` right before printing a character.
 
-The value 0 is special, as it puts the engine in a mode called “insta-printing”, where each call to `TickVWFEngine` tries not to write a single character, but instead to write as much as possible (this is limited by how much info can be passed to `PrintVWFChars` at once).
+### “Insta-printing”
 
-The intended use case is to call the two functions in a loop as fast as possible until the string is done being printed, to print an entire string instanly (hence the name).
+The value 0 is special, as it makes each call to `TickVWFEngine` try not to write a single character, but instead to write as much as possible (which is limited by how much info can be passed to `PrintVWFChars` at once).
 
-However, it is also possible to use this as a cheap way to print characters faster than 1 per frame: almost every call to `TickVWFEngine` guarantees that a new tile is ready, so calling the two functions once per frame essentially translates to printing 1.5 to 2 characters per frame, depending on the font.
+The intended use case is to call the two functions in a loop as fast as possible until the string is done being printed, in order to print an entire string instanly (hence the name).
+
+However, it is also possible to use this as a cheap way to print characters faster than 1 per frame: almost every call to `TickVWFEngine` with this parameter guarantees that a new tile is ready, so calling the two functions once per frame essentially translates to printing 1.5 to 2 characters per frame, depending on the font.
 (Some fast readers find 1 character per frame to be fairly slow.)
 
 ## `wSourceStack.len`
