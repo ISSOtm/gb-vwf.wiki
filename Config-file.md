@@ -12,9 +12,10 @@ gb-vwf tries to avoid being opinionated; thus, it expects you to provide some �
 - **[`hardware.inc`]**: What project doesn't use this? You should `INCLUDE "hardware.inc"` somewhere in the config file (or at _least_ provide equivalent definitions).
 
   _If you forget this_, you will get “Unknown symbol” errors.
+
 - **A `SECTION` directive**: gb-vwf does _not_ define its own `SECTION` itself, so that you can define it however you want.
   It will simply use the section that is active after the config file.
-  
+
   _If you forget this_, you will get “Cannot output data outside of a SECTION” errors.
 
 ## Character set
@@ -27,8 +28,7 @@ Empty arguments do _not_ create a charmap entry; but they still increment the ID
 
 (TODO: allow defining “shortcuts”)
 
-> [!IMPORTANT]
-> `"\n"` will be forcefully aliased to `"NEWLINE"` _after_ the config file is processed; this is important to the engine.
+> [!IMPORTANT] > `"\n"` will be forcefully aliased to `"NEWLINE"` _after_ the config file is processed; this is important to the engine.
 >
 > Please note that multi-line strings emit `\n` characters, so you can safely use those, too.
 
@@ -58,6 +58,16 @@ It is possible to define your own control characters using the `control_char` ma
 > Please consider, for example, using a pointer to the argument list.
 
 Lastly, an extra argument consisting exactly of a bang (`!`) can be prepended; its presence indicates to the auto-linewrapper that the control character terminates lines.
+
+### Aliases
+
+You can define some aliases using the `vwf_alias` macro.
+They create both a charmap entry, and register it in [the charmap file](Charmap); the usage is just like RGBASM's [`charmap` directive](https://rgbds.gbdev.io/docs/rgbasm.5#Character_maps).
+
+gb-vwf defines some built-in aliases:
+
+- `"<COLOR3>"` is an alias for `VWF_SET_COLOR, 0`, which makes the VWF engine print to colour #3; `"<COLOR1>"` is similarly an alias for `VWF_SET_COLOR, 1`.
+- For each font (see further below), an alias with its name is created; for example, `font BASE_SEVEN, ...` creates `"<FONT_BASE_SEVEN>"` as an alias for `VWF_SET_FONT, BASE_SEVEN`.
 
 ## Fonts
 
