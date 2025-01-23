@@ -109,7 +109,7 @@ If you _do_ want a pause, you can insert `"<DELAY>", 1` (or `"<WAIT>"`, or...) a
 This will simply set the `WAITING` flag in `wFlags`, and then end the tick.
 
 `TickVWFEngine` will do nothing if called while this flag is set.
-The `WAITING` flag must be reset externally, which lets you use whatever logic you want for that purpose!
+The `WAITING` flag must be reset externally, which lets you use whatever logic you want for that purpose (usually a button being pressed)!
 
 ## `SCROLL`
 
