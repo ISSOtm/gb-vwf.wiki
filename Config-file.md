@@ -28,7 +28,8 @@ Empty arguments do _not_ create a charmap entry; but they still increment the ID
 
 (TODO: allow defining “shortcuts”)
 
-> [!IMPORTANT] > `"\n"` will be forcefully aliased to `"NEWLINE"` _after_ the config file is processed; this is important to the engine.
+> [!IMPORTANT]
+> `"\n"` will be forcefully aliased to `"NEWLINE"` _after_ the config file is processed; this is important to the engine.
 >
 > Please note that multi-line strings emit `\n` characters, so you can safely use those, too.
 
