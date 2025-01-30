@@ -26,8 +26,6 @@ It can be called with as many arguments as desired, and as many times as desired
 Each argument must be a string, which will be defined as an entry into a new [charmap] called `vwf`; the first argument (of the first call) will have ID 0, the next one ID 1, and so on.
 Empty arguments do _not_ create a charmap entry; but they still increment the ID for the next argument.
 
-(TODO: allow defining “shortcuts”)
-
 > [!IMPORTANT]
 > `"\n"` will be forcefully aliased to `"NEWLINE"` _after_ the config file is processed; this is important to the engine.
 >
