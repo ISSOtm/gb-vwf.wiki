@@ -48,6 +48,7 @@ Other variables can be set whenever you want.
 ### Printing one character
 
 In a loop:
+
 - call `TickVWFEngine`,
 - then call `PrintVWFChars`.
 

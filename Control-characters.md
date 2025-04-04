@@ -3,7 +3,7 @@ A “control character” is a character which makes gb-vwf perform some kind of
 There are two ways to use a control character, let's take `END` as an example:
 
 - There is a `VWF_END` constant, which is also exported outside of `vwf.asm` itself.
-- The charmap also makes `"<END>"` emit the control character.
+- [The charmap](Charmap) also makes `"<END>"` emit the control character.
 
 Some control characters expect one or more arguments.
 They must immediately follow the control character, and be contiguous (unless otherwise specified).
@@ -94,8 +94,7 @@ The engine will never print glyphs to colour indices #0 or #2.
 This takes a one-byte argument, <var>N</var>.
 Makes the engine pause for <var>N</var> ticks (and immediately ends the current tick, which counts as 1).
 
-> [!IMPORTANT]
-> <var>N</var> = 1 will make printing resume on the next tick, and <var>N</var> = 0 will make the engine pause for _256_ ticks!
+> [!IMPORTANT] > <var>N</var> = 1 will make printing resume on the next tick, and <var>N</var> = 0 will make the engine pause for _256_ ticks!
 
 ## `SYNC`
 
